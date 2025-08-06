@@ -2,8 +2,10 @@
 #include <WiFi.h>
 #include "SerialMonitor.h"
 
-static const char* ssid = "LabViewRestAPI";
-static const char* password = "LabViewRestAPI-ESP32";
+// static const char* ssid = "LabViewRestAPI";
+static const char* ssid = "TOTOLINK 54";
+// static const char* password = "LabViewRestAPI-ESP32";
+static const char* password = "Frytki1234";
 
 inline void connectToWiFi()
 {
