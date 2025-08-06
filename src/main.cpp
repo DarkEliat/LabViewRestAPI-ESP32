@@ -10,7 +10,7 @@ void setup()
 
     connectToWiFi();
 
-    initializeOTA();
+    // initializeOTA();
 
     initializeWebServer();
 
