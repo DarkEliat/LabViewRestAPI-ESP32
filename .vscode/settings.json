@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "*.csv": "csv (semicolon)",
+        "stdexcept": "cpp"
+    }
+}

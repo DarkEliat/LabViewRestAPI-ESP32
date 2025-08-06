@@ -7,11 +7,11 @@ static const char* password = "LabViewRestAPI-ESP32";
 
 inline void connectToWiFi()
 {
-    initializeSerial();
-
     WiFi.begin(ssid, password);
 
-    Serial.print("Connecting to WiFi");
+    Serial.print("Connecting to WiFi '");
+    Serial.print(ssid);
+    Serial.print("'");
     while (WiFi.status() != WL_CONNECTED)
     {
         delay(500);

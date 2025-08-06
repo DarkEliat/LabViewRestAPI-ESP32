@@ -11,3 +11,9 @@ struct AutoModeParameters
     double frequency;
     bool isLabViewWebServiceShuttingDown;
 };
+
+AutoModeParameters currentAutoModeParameters = {
+    .movementDirection = AutoModeParameters::TOWARDS_0_DEGREES,
+    .frequency = 1.0,
+    .isLabViewWebServiceShuttingDown = false
+};
