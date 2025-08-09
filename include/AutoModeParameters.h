@@ -12,8 +12,11 @@ struct AutoModeParameters
     bool isLabViewWebServiceShuttingDown;
 };
 
-AutoModeParameters currentAutoModeParameters = {
+// Project-wide current parameters instance
+inline AutoModeParameters currentAutoModeParameters = {
     .movementDirection = AutoModeParameters::TOWARDS_0_DEGREES,
     .frequency = 1.0,
     .isLabViewWebServiceShuttingDown = false
 };
+
+

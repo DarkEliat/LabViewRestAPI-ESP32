@@ -1,0 +1,132 @@
+{
+	"info": {
+		"_postman_id": "3ee24a4b-1621-4c33-869a-7dd867d0c8f9",
+		"name": "OSP-Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19426262"
+	},
+	"item": [
+		{
+			"name": "Server_ESP32",
+			"item": [
+				{
+					"name": "getServoState",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://192.168.0.13/status",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"0",
+								"13"
+							],
+							"path": [
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "sendChangeStatusRequest",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\":\r\n    {\r\n        \"mode\": \"manual\",\r\n        \"position\": 144\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.0.13/actuator",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"0",
+								"13"
+							],
+							"path": [
+								"actuator"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Server_LabView",
+			"item": [
+				{
+					"name": "getServoState",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9090/ServoControlService/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9090",
+							"path": [
+								"ServoControlService",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "sendChangeStatusRequest",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\":\r\n    {\r\n        \"mode\": \"manual\",\r\n        \"position\": 55\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9090/ServoControlService/actuator",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9090",
+							"path": [
+								"ServoControlService",
+								"actuator"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

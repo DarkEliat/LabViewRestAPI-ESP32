@@ -1,12 +1,26 @@
 #pragma once
 #include <WebServer.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 #include <ArduinoJson.h>
-#include "ServoStatus.h"
-#include "AutoModeParameters.h"
+#include <ServoStatus.h>
+#include <AutoModeParameters.h>
 #include "ServoControl.h"
-#include "StringConversions.h"
+#include <StringConversions.h>
+
 
 WebServer server(80);
+TaskHandle_t httpTaskHandle = nullptr;
+
+
+void handleHttpTask(void* pv)
+ {
+    while(true) 
+    {
+        server.handleClient();
+        vTaskDelay(1); // nie zjada CPU, karmi watchdog
+    }
+}
 
 inline void GET_status() 
 {
@@ -52,13 +66,14 @@ inline void POST_actuator()
         if(!isModeOK(modeToSet))
             throw std::runtime_error("ERROR_BAD_MODE");
 
-        currentStatus.mode = modeToSet;
-
-        if(currentStatus.mode == "manual")
+        // Change the servo position only if both the previous and the next to set mode are "manual"
+        if(currentStatus.mode == "manual" && modeToSet == "manual")
         {
             currentStatus.position = status["position"];
             setServoPosition(currentStatus.position);
         }
+
+        currentStatus.mode = modeToSet;
     }
     catch(const std::exception& error)
     {

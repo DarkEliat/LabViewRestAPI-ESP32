@@ -11,16 +11,23 @@ void setup()
     connectToWiFi();
 
     // initializeOTA();
+    // ArduinoOTA.handle();  // Handle OTA updates
 
     initializeWebServer();
+    xTaskCreatePinnedToCore(
+        handleHttpTask,    // funkcja taska
+        "HTTP_REST_API",   // nazwa
+        4096,              // wielkość stosu
+        nullptr,           // parametry
+        1,                 // priorytet
+        &httpTaskHandle,   // uchwyt
+        0                  // rdzeń: 0 (WiFi core), 1 (Arduino loop core)
+      );
 
     initializeServo(); 
 }
 
 void loop() 
 {
-    // ArduinoOTA.handle();  // Handle OTA updates
-    server.handleClient();  // Handle HTTP requests
-
     if(currentStatus.mode == "auto") oneStepOfAutoMode();
 }

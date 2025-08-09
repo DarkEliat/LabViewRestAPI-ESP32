@@ -1,16 +1,15 @@
 #pragma once
 #include <WiFi.h>
 #include "SerialMonitor.h"
-
-static const char* ssid = "LabViewRestAPI";
-static const char* password = "LabViewRestAPI-ESP32";
+// User-provided credentials header (ignored by Git); see include/WiFiCredentials.h.example
+#include "WiFiCredentials.h"
 
 inline void connectToWiFi()
 {
-    WiFi.begin(ssid, password);
+    WiFi.begin(WiFiCredentials::ssid, WiFiCredentials::password);
 
     Serial.print("Connecting to WiFi '");
-    Serial.print(ssid);
+    Serial.print(WiFiCredentials::ssid);
     Serial.print("'");
     while (WiFi.status() != WL_CONNECTED)
     {

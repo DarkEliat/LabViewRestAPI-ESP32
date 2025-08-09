@@ -1,7 +1,7 @@
 #pragma once
 #include <ESP32Servo.h>
-#include "ServoStatus.h"
-#include "AutoModeParameters.h"
+#include <ServoStatus.h>
+#include <AutoModeParameters.h>
 
 Servo myServo;
 const int SERVO_PIN = 13;  // GPIO pin for servo control
@@ -10,33 +10,33 @@ const unsigned short int MIN_AVAILABLE_POSITION = 0;
 const unsigned short int MAX_DECLARED_POSITION = 180;
 const unsigned short int MAX_AVAILABLE_POSITION = 178;
 const unsigned short int MOVEMENT_STEP = 3;
-const unsigned short int DELAY_FOR_INCREMENTING_POSITION = 5;
-const unsigned short int DELAY_FOR_DECREMENTING_POSITION = 10;
+const unsigned short int DELAY_FOR_INCREMENTING_POSITION = 30;
+const unsigned short int DELAY_FOR_DECREMENTING_POSITION = DELAY_FOR_INCREMENTING_POSITION * 2;
 
 
+inline bool setServoPosition(short int newPosition);
 inline short int getServoPosition();
-inline void updateCurrentServoStatus();
 
 
 inline void initializeServo()
 {
     myServo.attach(SERVO_PIN);
-    myServo.write(90);  // Ustawiamy pozycję początkową na środek
-    delay(100);         // Dajemy czas na zajęcie pozycji
+    setServoPosition(90);   // Środkowa pozycja
+    delay(100);             // Dajemy czas na zajęcie pozycji
 }
 
 inline bool isCurrentPositionMin()
 {
     getServoPosition();
     
-    return (currentStatus.position == MIN_AVAILABLE_POSITION) ? true : false;
+    return (currentStatus.position <= MIN_AVAILABLE_POSITION) ? true : false;
 }
 
 inline bool isCurrentPositionMax()
 {
     getServoPosition();
     
-    return (currentStatus.position == MAX_AVAILABLE_POSITION) ? true : false;
+    return (currentStatus.position >= MAX_AVAILABLE_POSITION) ? true : false;
 }
 
 inline bool isCurrentPositionOK()
@@ -74,7 +74,7 @@ inline short int getServoPosition()
 
 inline bool incrementServoPosition()
 {
-    if(!isCurrentPositionOK() || isCurrentPositionMax()) return false;
+    if(isCurrentPositionMax()) return false;
     
     int targetPosition;
     if((currentStatus.position + MOVEMENT_STEP) > MAX_DECLARED_POSITION)
@@ -91,7 +91,7 @@ inline bool incrementServoPosition()
 
 inline bool decrementServoPosition()
 {
-    if(!isCurrentPositionOK() || isCurrentPositionMin()) return false;
+    if(isCurrentPositionMin()) return false;
 
     int targetPosition;
     if((currentStatus.position - MOVEMENT_STEP) < MIN_DECLARED_POSITION)

@@ -7,7 +7,10 @@ struct ServoStatus
     short int position;
 };
 
-ServoStatus currentStatus = {
+// Project-wide current status instance
+inline ServoStatus currentStatus = {
     .mode = "manual",
     .position = 0
 };
+
+
